@@ -1,291 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyBlog - Personal Blog Platform</title>
+    <title>🌴 MyBlog - Платформа для блогов</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<!-- Header -->
 <header class="header">
     <div class="container">
-        <h1 class="logo">📝 MyBlog</h1>
+        <h1 class="logo" onclick="UI.showHome()">🌴 MyBlog</h1>
         <nav class="nav">
-            <button class="nav-btn" onclick="UI.showSection('home')">Home</button>
-            <button class="nav-btn" id="feedBtn" onclick="UI.showFeed()" style="display:none;">
-                My Feed
-            </button>
-            <button class="nav-btn" id="createBtn" onclick="UI.showCreatePost()" style="display:none;">
-                Create Post
-            </button>
+            <button class="nav-btn" onclick="UI.showHome()">🏠 Главная</button>
+            <button class="nav-btn" id="feedBtn" onclick="UI.showFeed()" style="display:none;">📰 Лента</button>
+            <button class="nav-btn" id="createBtn" onclick="UI.showCreatePost()" style="display:none;">✍️ Написать</button>
             <div class="auth-buttons" id="authButtons">
-                <button class="btn btn-outline" onclick="UI.showLogin()">Login</button>
-                <button class="btn btn-primary" onclick="UI.showRegister()">Register</button>
+                <button class="btn btn-outline" onclick="UI.showLogin()">Войти</button>
+                <button class="btn btn-primary" onclick="UI.showRegister()">Регистрация</button>
             </div>
             <div class="user-menu" id="userMenu" style="display:none;">
-                <span class="username" id="displayUsername"></span>
-                <button class="btn btn-outline" onclick="UI.showProfile()">Profile</button>
-                <button class="btn btn-danger" onclick="Auth.logout()">Logout</button>
+                <span class="username" id="displayUsername" style="color:white; margin-right:10px;"></span>
+                <button class="btn btn-outline" onclick="UI.showProfile()">👤 Профиль</button>
+                <button class="btn btn-danger" onclick="Auth.logout()">Выйти</button>
             </div>
         </nav>
     </div>
 </header>
 
-<!-- Main Content -->
 <main class="main container">
-    <!-- Auth Section -->
+    <!-- Auth Forms -->
     <section id="authSection" class="section">
-        <!-- Login Form -->
         <div id="loginForm" class="form-container" style="display:none;">
-            <h2>Login to Your Account</h2>
+            <h2>🔐 Вход в аккаунт</h2>
             <form onsubmit="Auth.handleLogin(event)">
                 <div class="form-group">
-                    <label for="loginUsername">Username</label>
-                    <input type="text" id="loginUsername" class="form-input" required
-                           placeholder="Enter your username">
+                    <label>Имя пользователя</label>
+                    <input type="text" id="loginUsername" class="form-input" required autocomplete="username">
                 </div>
                 <div class="form-group">
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" class="form-input" required
-                           placeholder="Enter your password">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPassword" class="form-input" required autocomplete="current-password">
                 </div>
                 <div class="form-error" id="loginError"></div>
-                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <button type="submit" class="btn btn-primary btn-block">Войти</button>
             </form>
-            <p class="form-switch">
-                Don't have an account?
-                <a href="#" onclick="UI.showRegister()">Register here</a>
+            <p style="text-align:center; margin-top:15px;">
+                Нет аккаунта? <a href="#" onclick="UI.showRegister()" style="color:var(--primary);">Зарегистрироваться</a>
+            </p>
+            <p style="text-align:center; margin-top:5px; color:#666; font-size:0.9rem;">
+                Тестовые: admin/admin123, alice/alice123, bob/bob123
             </p>
         </div>
 
-        <!-- Register Form -->
         <div id="registerForm" class="form-container" style="display:none;">
-            <h2>Create New Account</h2>
+            <h2>📝 Регистрация</h2>
             <form onsubmit="Auth.handleRegister(event)">
                 <div class="form-group">
-                    <label for="regUsername">Username</label>
-                    <input type="text" id="regUsername" class="form-input" required
-                           placeholder="Choose a username" minlength="3">
+                    <label>Имя пользователя</label>
+                    <input type="text" id="regUsername" class="form-input" required minlength="3" autocomplete="username">
                 </div>
                 <div class="form-group">
-                    <label for="regEmail">Email</label>
-                    <input type="email" id="regEmail" class="form-input" required
-                           placeholder="Enter your email">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" class="form-input" required autocomplete="email">
                 </div>
                 <div class="form-group">
-                    <label for="regPassword">Password</label>
-                    <input type="password" id="regPassword" class="form-input" required
-                           placeholder="Create a password" minlength="6">
+                    <label>Пароль</label>
+                    <input type="password" id="regPassword" class="form-input" required minlength="6" autocomplete="new-password">
                 </div>
                 <div class="form-group">
-                    <label for="regConfirmPassword">Confirm Password</label>
-                    <input type="password" id="regConfirmPassword" class="form-input" required
-                           placeholder="Confirm your password">
+                    <label>Подтвердите пароль</label>
+                    <input type="password" id="regConfirmPassword" class="form-input" required autocomplete="new-password">
                 </div>
                 <div class="form-error" id="registerError"></div>
-                <button type="submit" class="btn btn-primary btn-block">Register</button>
+                <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
             </form>
-            <p class="form-switch">
-                Already have an account?
-                <a href="#" onclick="UI.showLogin()">Login here</a>
+            <p style="text-align:center; margin-top:15px;">
+                Уже есть аккаунт? <a href="#" onclick="UI.showLogin()" style="color:var(--primary);">Войти</a>
             </p>
         </div>
     </section>
 
-    <!-- Create Post Section -->
+    <!-- Create Post -->
     <section id="createPostSection" class="section" style="display:none;">
         <div class="form-container">
-            <h2>Create New Post</h2>
+            <h2>✍️ Новый пост</h2>
             <form id="postForm" onsubmit="Posts.handleCreatePost(event)">
                 <div class="form-group">
-                    <label for="postTitle">Title</label>
-                    <input type="text" id="postTitle" class="form-input" required
-                           placeholder="Enter post title" maxlength="200">
+                    <label>Заголовок</label>
+                    <input type="text" id="postTitle" class="form-input" required maxlength="200">
                 </div>
                 <div class="form-group">
-                    <label for="postContent">Content</label>
-                    <textarea id="postContent" class="form-textarea" required
-                              placeholder="Write your post content..." rows="10"></textarea>
+                    <label>Содержание</label>
+                    <textarea id="postContent" class="form-textarea" required rows="10"></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="postTags">Tags (comma separated)</label>
-                    <input type="text" id="postTags" class="form-input"
-                           placeholder="e.g., java, spring, tutorial">
-                </div>
-                <div class="form-group checkbox-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="isPrivate">
-                        Private post (only you can see it)
-                    </label>
-                </div>
-                <div class="form-group checkbox-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="isHidden">
-                        Hidden post (only subscribers by request)
-                    </label>
+                    <label>Теги (через запятую)</label>
+                    <input type="text" id="postTags" class="form-input" placeholder="java, spring, travel">
                 </div>
                 <div class="form-error" id="postError"></div>
-                <button type="submit" class="btn btn-primary btn-block">
-                    Publish Post
-                </button>
+                <button type="submit" class="btn btn-primary btn-block">Опубликовать</button>
             </form>
         </div>
     </section>
 
-    <!-- Edit Post Section -->
+    <!-- Edit Post -->
     <section id="editPostSection" class="section" style="display:none;">
         <div class="form-container">
-            <h2>Edit Post</h2>
-            <form id="editPostForm" onsubmit="Posts.handleEditPost(event)">
+            <h2>✏️ Редактировать пост</h2>
+            <form onsubmit="Posts.handleEditPost(event)">
                 <input type="hidden" id="editPostId">
                 <div class="form-group">
-                    <label for="editPostTitle">Title</label>
-                    <input type="text" id="editPostTitle" class="form-input" required
-                           maxlength="200">
+                    <label>Заголовок</label>
+                    <input type="text" id="editPostTitle" class="form-input" required maxlength="200">
                 </div>
                 <div class="form-group">
-                    <label for="editPostContent">Content</label>
-                    <textarea id="editPostContent" class="form-textarea" required
-                              rows="10"></textarea>
+                    <label>Содержание</label>
+                    <textarea id="editPostContent" class="form-textarea" required rows="10"></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="editPostTags">Tags (comma separated)</label>
+                    <label>Теги (через запятую)</label>
                     <input type="text" id="editPostTags" class="form-input">
                 </div>
                 <div class="form-error" id="editPostError"></div>
-                <div class="button-group">
-                    <button type="submit" class="btn btn-primary">Update Post</button>
-                    <button type="button" class="btn btn-outline" onclick="UI.showHome()">
-                        Cancel
-                    </button>
-                </div>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <button type="button" class="btn btn-outline" onclick="UI.showHome()">Отмена</button>
             </form>
         </div>
     </section>
 
-    <!-- Home/Public Posts Section -->
+    <!-- Home -->
     <section id="homeSection" class="section">
         <div class="section-header">
-            <h2>Public Posts</h2>
-            <div class="controls">
-                <div class="search-box">
-                    <input type="text" id="searchInput" class="form-input"
-                           placeholder="Search posts...">
-                    <button class="btn btn-primary" onclick="Posts.searchPosts()">
-                        Search
-                    </button>
-                </div>
-                <div class="tag-filters" id="tagFilters">
-                    <!-- Tags will be loaded dynamically -->
-                </div>
-                <div class="sort-controls">
-                    <select id="sortOrder" class="form-input" onchange="Posts.loadPublicPosts()">
-                        <option value="desc">Newest First</option>
-                        <option value="asc">Oldest First</option>
-                    </select>
-                </div>
-            </div>
+            <h2>🌴 Последние публикации</h2>
         </div>
+        <div class="tag-filters" id="tagFilters"></div>
         <div class="posts-container" id="postsContainer">
-            <div class="loading">Loading posts...</div>
+            <div class="loading">Загрузка постов...</div>
         </div>
     </section>
 
-    <!-- Feed Section -->
+    <!-- Feed -->
     <section id="feedSection" class="section" style="display:none;">
-        <div class="section-header">
-            <h2>Your Feed</h2>
-            <p class="subtitle">Posts from users you follow</p>
-        </div>
+        <h2>📰 Лента подписок</h2>
         <div class="posts-container" id="feedContainer">
-            <div class="loading">Loading feed...</div>
+            <div class="loading">Загрузка ленты...</div>
         </div>
     </section>
 
-    <!-- Single Post View -->
+    <!-- Single Post -->
     <section id="singlePostSection" class="section" style="display:none;">
-        <div class="post-detail" id="postDetail">
-            <!-- Post detail will be loaded dynamically -->
-        </div>
-        <div class="comments-section" id="commentsSection">
-            <h3>Comments</h3>
-            <div class="comment-form" id="commentFormContainer" style="display:none;">
+        <button class="btn btn-outline" onclick="UI.showHome()" style="margin-bottom:15px;">← Назад</button>
+        <div id="postDetail"></div>
+        <div class="comments-section">
+            <h3>💬 Комментарии</h3>
+            <div id="commentFormContainer" style="display:none;">
                 <form onsubmit="Comments.handleAddComment(event)">
                     <input type="hidden" id="currentPostId">
-                    <textarea id="commentContent" class="form-textarea"
-                              placeholder="Write a comment..." rows="3" required></textarea>
-                    <button type="submit" class="btn btn-primary">Add Comment</button>
+                    <textarea id="commentContent" class="form-textarea" rows="3" required placeholder="Напишите комментарий..."></textarea>
+                    <button type="submit" class="btn btn-primary" style="margin-top:10px;">Отправить</button>
                 </form>
             </div>
-            <div class="comments-list" id="commentsList">
-                <!-- Comments will be loaded dynamically -->
-            </div>
+            <div id="commentsList"></div>
         </div>
     </section>
 
-    <!-- Profile Section -->
+    <!-- Profile -->
     <section id="profileSection" class="section" style="display:none;">
-        <div class="profile-header">
-            <h2>My Profile</h2>
-            <button class="btn btn-outline" onclick="UI.showSubscriptions()">
-                My Subscriptions
-            </button>
-            <button class="btn btn-outline" onclick="UI.showSubscribers()">
-                My Subscribers
-            </button>
-        </div>
+        <h2>👤 Мой профиль</h2>
         <div class="posts-container" id="profilePosts">
-            <div class="loading">Loading your posts...</div>
+            <div class="loading">Загрузка ваших постов...</div>
         </div>
     </section>
 
-    <!-- Subscriptions Section -->
+    <!-- Subscriptions -->
     <section id="subscriptionsSection" class="section" style="display:none;">
-        <h2>My Subscriptions</h2>
-        <div class="users-list" id="subscriptionsList">
-            <div class="loading">Loading subscriptions...</div>
-        </div>
+        <h2>📋 Мои подписки</h2>
+        <div class="users-list" id="subscriptionsList"></div>
     </section>
 
-    <!-- Subscribers Section -->
+    <!-- Subscribers -->
     <section id="subscribersSection" class="section" style="display:none;">
-        <h2>My Subscribers</h2>
-        <div class="users-list" id="subscribersList">
-            <div class="loading">Loading subscribers...</div>
-        </div>
+        <h2>👥 Мои подписчики</h2>
+        <div class="users-list" id="subscribersList"></div>
     </section>
 
-    <!-- User Profile Section -->
+    <!-- User Profile -->
     <section id="userProfileSection" class="section" style="display:none;">
-        <div id="userProfileContent">
-            <!-- User profile will be loaded dynamically -->
-        </div>
+        <div id="userProfileContent"></div>
     </section>
 </main>
 
-<!-- Notification Toast -->
+<footer class="footer">
+    <p>🌴 MyBlog © 2024 — Платформа для блогов</p>
+</footer>
+
+<!-- Toast -->
 <div id="toast" class="toast"></div>
 
-<!-- Confirmation Modal -->
+<!-- Confirm Modal -->
 <div id="confirmModal" class="modal" style="display:none;">
     <div class="modal-content">
-        <p id="confirmMessage"></p>
+        <p id="confirmMessage">Вы уверены?</p>
         <div class="modal-actions">
-            <button class="btn btn-danger" id="confirmYes">Yes</button>
-            <button class="btn btn-outline" id="confirmNo">No</button>
+            <button class="btn btn-danger" id="confirmYes">Да</button>
+            <button class="btn btn-outline" id="confirmNo">Нет</button>
         </div>
     </div>
 </div>
 
-<!-- Footer -->
-<footer class="footer">
-    <div class="container">
-        <p>&copy; 2024 MyBlog. All rights reserved.</p>
-    </div>
-</footer>
-
-<!-- JavaScript Files -->
 <script src="/js/config.js"></script>
 <script src="/js/api.js"></script>
 <script src="/js/auth.js"></script>
